@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At t = 0, s = 0 and both axes equal the z axis. At t = 1/2, s = 1/2 and the two axes have dot product zero.",
+      "clause": "binary-projectors-and-angle",
+      "conclusion": "An orientation-preserving rotation sending the two axes to Wu’s canonical pair lifts to a common unitary, preserving the values of the measurement-labelled records after simultaneous state transport.",
+      "definitions": "The projector definition is (I + sign·(kσₓ + mσ_z))/2. The other axis uses −k. Their dot product is 1 − 2s and the sine of their angle is 2√(s(1−s)) = 2t.",
+      "dependencies": "The Pauli matrix formula produces complementary rank-one projections on unit axes, and the spin representation of a spatial rotation gives the common conjugating unitary.",
+      "hypotheses": "On the closed parameter interval, the square-root radicands are nonnegative, s lies in [0, 1/2], and m² + k² = 1.",
+      "nonvacuity": "At t = 1/2 the pair consists of genuine orthogonal-axis binary projections. The formulas define both measurements for every admissible t.",
+      "quantifiers": "For each real t in the closed interval, the two measurements at t each have one spectral projector for each Boolean sign.",
+      "scope_and_credit": "The acute convention uses Wu’s invariance under outcome relabelling and the dependence on sin(θ) in Theorem 1 and Appendix A. The frozen target expresses this convention in bisector coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A rank-one projector of trace one qualifies even though one eigenvalue is zero. A full-rank density matrix qualifies under the same predicate.",
+      "clause": "density-domain",
+      "conclusion": "The subtype represents exactly the density states optimized over in Wu’s definition, including pure and mixed inputs.",
+      "definitions": "The double sum is v†ρv. Hermiticity makes this scalar real, so the condition on its real part is precisely positive semidefiniteness. The trace condition sets the complex trace to one.",
+      "dependencies": "For Hermitian complex matrices, nonnegativity of all quadratic forms is equivalent to nonnegativity of all eigenvalues by the spectral theorem.",
+      "hypotheses": "The admissible matrix is Hermitian, has trace one and has nonnegative quadratic form. These properties are preserved by conjugation with a unitary.",
+      "nonvacuity": "The maximally mixed state I/2 has trace one and quadratic form ‖v‖²/2, which supplies a state throughout the parameter interval.",
+      "quantifiers": "The score ranges over all complex 2 × 2 matrices that satisfy the state predicate, with the quadratic-form condition tested on every complex two-vector.",
+      "scope_and_credit": "Wu’s optimized score ranges over all density states. Proposition 1(ii) additionally establishes attainment on pure states, so the full density-state range faithfully represents the original maximum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero record entries are allowed, including those created by coinciding projectors at t = 0. At that endpoint the forward and reverse records coincide.",
+      "clause": "shared-state-records",
+      "conclusion": "The two records align by measurement label, so both probabilities at any given entry refer to the same pair of measurement outcomes.",
+      "definitions": "The forward record takes the real trace of ρ(PₐQᵦPₐ). Reversing the two projector arguments and swapping the Boolean pair produces the real trace of ρ(QᵦPₐQᵦ).",
+      "dependencies": "Cyclicity of trace converts the two post-measurement state updates to the displayed traces. Positivity of the sandwich and the state makes each trace real and nonnegative.",
+      "hypotheses": "Both orders start with the same density matrix, and each measurement uses the projection postulate with complementary spectral projectors.",
+      "nonvacuity": "Each record sums to one because summing over the second-in-time measurement gives the first projector, and the sum of the first projectors is the identity.",
+      "quantifiers": "For each pair of projectors and each fixed input state, both laws have one probability for each of the four pairs of signs (a,b).",
+      "scope_and_credit": "Wu’s Eq. (1) and the two-record paragraph prescribe measurement indexing and a shared input. The swap restores this indexing after calling the record function in reverse order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "negMulLog at zero is zero, and at one it is also zero. These values retain deterministic records and their mixtures at the boundary of the simplex.",
+      "clause": "jensen-shannon-in-bits",
+      "conclusion": "The Lean score equals D_JS of the two common-input outcome laws with the units and mixture weight used in Definition 1.",
+      "definitions": "The entropy sums negative p times the natural logarithm of p. Dividing the entropy difference by log 2 converts nats to bits and gives the equal-mixture Jensen–Shannon divergence.",
+      "dependencies": "The entropy calculation uses the finite sum over Bool × Bool, continuity of negative x log x at zero, and the base-change identity for logarithms.",
+      "hypotheses": "Both Lüders records are probability distributions on the same four labels, and their mean is again a four-label probability distribution.",
+      "nonvacuity": "For identical probability laws the mean equals both inputs and the divergence is zero. Probability laws with differing entries are allowed at positive t.",
+      "quantifiers": "The entropy sums over all four labels for each record and their pointwise mean, for every allowed parameter and input state.",
+      "scope_and_credit": "Wu’s Definition 1 defines this classical Jensen–Shannon divergence in bits on the two Lüders laws. The definition in the target uses the same entropy formula and unit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Compactness and continuity still apply at both endpoints and to rank-deficient states. The score range at the coincident endpoint consists of zero.",
+      "clause": "optimized-score",
+      "conclusion": "The supremum is attained by an admissible state and equals the optimized qubit Ψ for the corresponding acute-angle pair.",
+      "definitions": "Set.range takes the image of the whole state subtype under the common-state Jensen–Shannon score. Its supremum is the maximum on the interval.",
+      "dependencies": "The compactness follows from the closed PSD and trace-one conditions and the eigenvalue bound between zero and one. The records and entropy give the continuous objective.",
+      "hypotheses": "The finite-dimensional density-state space is nonempty and compact. At each t the record probabilities are linear in the matrix entries and the entropy is continuous on the probability simplex.",
+      "nonvacuity": "The maximally mixed state supplies a score in the range for every t, and the continuous score on the compact state space supplies a maximizing state.",
+      "quantifiers": "For each real t in the target interval, the set passed to sSup contains the score for every admissible density state at that t.",
+      "scope_and_credit": "Theorem 1 identifies Ψ with the qubit maximum, and Proposition 1(ii) proves attainment on pure states. The arbitrary-dimensional block maximum is a separate application of that theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both 0 and 1/2 belong to Set.Icc and can occur respectively as the lower and upper comparison parameter. Equal parameters do not meet the strict-order hypothesis.",
+      "clause": "strict-increase",
+      "conclusion": "The comparator concludes Ψ(t₁) < Ψ(t₂), so the fixed proposition has the direction of the reported strict increase on the entire interval.",
+      "definitions": "The function compared is the optimized score Ψ. Membership in Set.Icc imposes the two non-strict endpoint inequalities.",
+      "dependencies": "The statement uses the order definition of StrictMonoOn and the preceding optimized score. Its formulation does not rely on the numerical grid.",
+      "hypotheses": "The membership and comparison hypotheses together are equivalent to 0 ≤ t₁ < t₂ ≤ 1/2, with a separate optimization at each parameter.",
+      "nonvacuity": "The pair 0 and 1/2 satisfies the hypotheses, and the formula for Ψ gives a defined attained score at both endpoints.",
+      "quantifiers": "StrictMonoOn quantifies over both real parameters in Set.Icc 0 (1/2) and assumes that the first parameter is strictly smaller than the second.",
+      "scope_and_credit": "Wu’s §II.C reports numerical strict increase and leaves monotonicity open in v1, repeated in §VIII. The TrureTuring result at the fixed revision proves the positive, strict direction for the qubit score.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "24594bd46266fa0394d54baaf5ce96c02f72ec700d9c97dff5e566fe0ddcfe37",
+  "repository": "lean4human/L4H-20261209-134548-1736-WuQubitOrderScoreMonotonicity",
+  "reviewer_operation": "site-review-6rbUICClAlKb1nnoMAvGWxiUs8OH_dFNYsunnQg6BrM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six matched clauses account for the calibrated projectors, the entire density-state domain, the two shared-input measurement-labelled Lüders laws, the base-two Jensen–Shannon objective, its attained maximum, and every ordered pair on the closed interval. Wu’s Eq. (1), Definition 1 and Theorem 1 define these ingredients, and the paragraphs after Theorem 1 and in §VIII identify this question. The full finite-dimensional block identity is a consequence of strict increase combined with Theorem 1, while the other questions enumerated in §VIII concern separate propositions.",
+  "source_digest": "b119b6d4057fe0e1052b72269db566a4632eff28a17ec7dd66004bb3be9501b6",
+  "target_id": "proposition"
+}
