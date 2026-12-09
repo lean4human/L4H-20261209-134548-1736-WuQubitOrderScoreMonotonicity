@@ -24,6 +24,30 @@
           "value": "定理 1 将二值投影测量对归约为若干量子比特块。严格递增意味着，总变差顺序评分最大的块也使 Jensen–Shannon 顺序评分最大，从而得到 J(A,B) = Ψ(T(A,B))。"
         }
       },
+      "review": {
+        "boundary_cases": "At t = 0 the axes coincide and both records agree, so Ψ(0) = 0. At t = 1/2 the axes are orthogonal and Wu gives Ψ(1/2) = h₂(3/4) − 1/2. Zero probabilities contribute zero through negMulLog.",
+        "correspondence": {
+          "conclusion": "For every such pair the score at t₁ is strictly smaller than the score at t₂. The interval includes the coincident and orthogonal measurement axes.",
+          "correspondence": "Bisector axes reproduce the selected acute angle and common unitary transport preserves both record laws. The target uses real traces of real-valued probabilities, natural-log entropy divided by log 2, and the supremum of the attained score range.",
+          "definitions": "Section II.A, Eq. (1), the two-record paragraph and Definition 1 give shared-input Lüders records and the Jensen–Shannon divergence in bits. Theorem 1 defines Ψ as the qubit optimum at t = sin(θ)/2.",
+          "hypotheses": "Each comparison uses real parameters in [0, 1/2] with t₁ < t₂. Each score at t ranges over all complex trace-one positive semidefinite 2 × 2 matrices for that t, with the same state used in both orders.",
+          "reviewer": "site-review-6rbUICClAlKb1nnoMAvGWxiUs8OH_dFNYsunnQg6BrM",
+          "scope": "The frozen target settles strictly increasing optimized qubit Ψ. The finite-dimensional block consequence follows separately from Wu’s Theorem 1. Measurement coarse-graining and the other questions in the discussion are separate.",
+          "source_statement": "Wu, arXiv:2611.24604v1, §II.C after Theorem 1, printed p. 4, reports strict increase on a 250-point grid and asks for monotonicity. The final discussion paragraph in §VIII, printed p. 15, repeats the question."
+        },
+        "dependencies": "The target uses Mathlib matrix, finite-sum, real-logarithm and order definitions. The mathematical identification uses the spectral formula for qubit projectors, cyclicity and unitary invariance of trace, and compactness of the finite-dimensional density-state space.",
+        "domains": "The parameter is real, both measurement outcome sets have two signs, and states are trace-one Hermitian 2 × 2 complex matrices with nonnegative quadratic form on every complex two-vector.",
+        "evidence": {
+          "audit_sha256": "e3db99723d053f82e36d018a7d58e0575d056e3c1322aaf9088f6a7aecb6128e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "24594bd46266fa0394d54baaf5ce96c02f72ec700d9c97dff5e566fe0ddcfe37"
+        },
+        "nonvacuity": "The matrix I/2 is an admissible state for every t. The comparison from 0 to 1/2 meets the interval and strict-order hypotheses, and all scores are attained because the state space is compact and the score is continuous.",
+        "preparer": "site-publication-7bd36d4c62844418fed0784e22b8cf1aca7dbd1c",
+        "reviewer": "site-review-6rbUICClAlKb1nnoMAvGWxiUs8OH_dFNYsunnQg6BrM",
+        "source_sha256": "b119b6d4057fe0e1052b72269db566a4632eff28a17ec7dd66004bb3be9501b6",
+        "target_digest": "85f5a7cfe7cc9c3872b2389d957b9318c122ec374ff9675ff2f9fbb7145ed22f"
+      },
       "source": {
         "authors": [
           "Shengjun Wu"
@@ -34,7 +58,7 @@
         "revision": "7bd36d4c62844418fed0784e22b8cf1aca7dbd1c",
         "sha256": "b119b6d4057fe0e1052b72269db566a4632eff28a17ec7dd66004bb3be9501b6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "85f5a7cfe7cc9c3872b2389d957b9318c122ec374ff9675ff2f9fbb7145ed22f"
     }
   }
