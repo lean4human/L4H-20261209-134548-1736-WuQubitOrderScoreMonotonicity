@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-134548-1736-WuQubitOrderScoreMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For \\(0\\le t\\le 1/2\\), let \\(\\theta\\in[0,\\pi/2]\\) satisfy \\(t=\\sin(\\theta)/2\\). Consider the binary sharp measurements on \\(\\mathbb C^2\\) given by \\(A=\\sigma_z\\) and \\(B=\\cos(\\theta)\\sigma_z+\\sin(\\theta)\\sigma_x\\), with spectral projectors \\(P_a=(I+aA)/2\\) and \\(Q_b=(I+bB)/2\\) for \\(a,b\\in\\{-1,1\\}\\).\n\nFor a qubit density matrix \\(\\rho\\), the two Lüders records on the same outcome pairs \\((a,b)\\) are\n\\[\np^\\rho_{AB}(a,b)=\\operatorname{Tr}(\\rho P_aQ_bP_a),\\qquad\np^\\rho_{BA}(a,b)=\\operatorname{Tr}(\\rho Q_bP_aQ_b).\n\\]\nWith Shannon entropy \\(H\\) in bits, write \\(D_{\\mathrm{JS}}(p,q)=H((p+q)/2)-(H(p)+H(q))/2\\) and define\n\\[\n\\Psi(t)=\\max_{\\rho\\succeq 0,\\ \\operatorname{Tr}\\rho=1}D_{\\mathrm{JS}}(p^\\rho_{AB},p^\\rho_{BA}).\n\\]\nIs \\(\\Psi(t_1)<\\Psi(t_2)\\) for every \\(0\\le t_1<t_2\\le 1/2\\)?",
+          "title": "Is Wu’s qubit Jensen–Shannon order score strictly increasing?",
+          "value": "Theorem 1 reduces each binary sharp pair to qubit blocks. Strict increase implies that the block with the largest total-variation order score also maximizes the Jensen–Shannon order score, giving J(A,B) = Ψ(T(A,B))."
+        },
+        "zh": {
+          "statement": "对 \\(0\\le t\\le 1/2\\)，取 \\(\\theta\\in[0,\\pi/2]\\) 使 \\(t=\\sin(\\theta)/2\\)。在 \\(\\mathbb C^2\\) 上考虑由 \\(A=\\sigma_z\\) 和 \\(B=\\cos(\\theta)\\sigma_z+\\sin(\\theta)\\sigma_x\\) 给出的二值投影测量。其谱投影分别为 \\(P_a=(I+aA)/2\\) 和 \\(Q_b=(I+bB)/2\\)，其中 \\(a,b\\in\\{-1,1\\}\\)。\n\n对量子比特密度矩阵 \\(\\rho\\)，两种顺序的 Lüders 记录都按测量结果对 \\((a,b)\\) 编号，\n\\[\np^\\rho_{AB}(a,b)=\\operatorname{Tr}(\\rho P_aQ_bP_a),\\qquad\np^\\rho_{BA}(a,b)=\\operatorname{Tr}(\\rho Q_bP_aQ_b).\n\\]\n以比特为单位记香农熵为 \\(H\\)，设 \\(D_{\\mathrm{JS}}(p,q)=H((p+q)/2)-(H(p)+H(q))/2\\)，并定义\n\\[\n\\Psi(t)=\\max_{\\rho\\succeq 0,\\ \\operatorname{Tr}\\rho=1}D_{\\mathrm{JS}}(p^\\rho_{AB},p^\\rho_{BA}).\n\\]\n是否对所有 \\(0\\le t_1<t_2\\le 1/2\\) 都有 \\(\\Psi(t_1)<\\Psi(t_2)\\)？",
+          "title": "吴的量子比特 Jensen–Shannon 测量顺序评分是否严格递增？",
+          "value": "定理 1 将二值投影测量对归约为若干量子比特块。严格递增意味着，总变差顺序评分最大的块也使 Jensen–Shannon 顺序评分最大，从而得到 J(A,B) = Ψ(T(A,B))。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shengjun Wu"
+        ],
+        "locator": "arXiv:2611.24604v1, §II.C, paragraph after Theorem 1, printed p. 4, and §VIII, final discussion paragraph, printed p. 15.",
+        "path": "README.md",
+        "prior_credit": "Wu gives the orthogonal endpoint and pointwise bounds in Theorem 1 and reports numerical strict increase in Figure 1(a). The TrureTuring contributors prove strict increase on the full closed interval in QubitJensenShannonMonotonicity.result.",
+        "revision": "7bd36d4c62844418fed0784e22b8cf1aca7dbd1c",
+        "sha256": "b119b6d4057fe0e1052b72269db566a4632eff28a17ec7dd66004bb3be9501b6"
+      },
+      "state": "preparing",
+      "target_digest": "85f5a7cfe7cc9c3872b2389d957b9318c122ec374ff9675ff2f9fbb7145ed22f"
+    }
+  }
 }
