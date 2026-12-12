@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For \\(0\\le t\\le 1/2\\), let \\(\\theta\\in[0,\\pi/2]\\) satisfy \\(t=\\sin(\\theta)/2\\). Consider the binary sharp measurements on \\(\\mathbb C^2\\) given by \\(A=\\sigma_z\\) and \\(B=\\cos(\\theta)\\sigma_z+\\sin(\\theta)\\sigma_x\\), with spectral projectors \\(P_a=(I+aA)/2\\) and \\(Q_b=(I+bB)/2\\) for \\(a,b\\in\\{-1,1\\}\\).",
+      "id": "binary-projectors-and-angle",
+      "lean_fragment": "  let s := (1 - Real.sqrt (1 - 4 * t ^ 2)) / 2\n  let m := Real.sqrt (1 - s)\n  let k := Real.sqrt s\n  let A := WuQubitOrderScore.projector m k\n  let B := WuQubitOrderScore.projector m (-k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maximum ranges over all positive semidefinite complex \\(2\\times2\\) matrices of trace one.",
+      "id": "density-domain",
+      "lean_fragment": "def WuQubitOrderScore.DensityState :=\n  {rho : Matrix (Fin 2) (Fin 2) ℂ //\n    rho.IsHermitian ∧\n      (∀ v : Fin 2 → ℂ,\n        0 ≤ (Finset.univ.sum (fun i : Fin 2 =>\n          Finset.univ.sum (fun j : Fin 2 => star (v i) * rho i j * v j))).re) ∧\n      Matrix.trace rho = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a qubit density matrix \\(\\rho\\), the two Lüders records on the same outcome pairs \\((a,b)\\) are\n\\[\np^\\rho_{AB}(a,b)=\\operatorname{Tr}(\\rho P_aQ_bP_a),\\qquad\np^\\rho_{BA}(a,b)=\\operatorname{Tr}(\\rho Q_bP_aQ_b).\n\\]",
+      "id": "shared-state-records",
+      "lean_fragment": "  let p := WuQubitOrderScore.record A B rho\n  let q := fun outcome : Bool × Bool => WuQubitOrderScore.record B A rho outcome.swap",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With Shannon entropy \\(H\\) in bits, write \\(D_{\\mathrm{JS}}(p,q)=H((p+q)/2)-(H(p)+H(q))/2\\)",
+      "id": "jensen-shannon-in-bits",
+      "lean_fragment": "  (WuQubitOrderScore.entropy (fun outcome => (p outcome + q outcome) / 2) -\n    (WuQubitOrderScore.entropy p + WuQubitOrderScore.entropy q) / 2) / Real.log 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Psi(t)=\\max_{\\rho\\succeq 0,\\ \\operatorname{Tr}\\rho=1}D_{\\mathrm{JS}}(p^\\rho_{AB},p^\\rho_{BA}).",
+      "id": "optimized-score",
+      "lean_fragment": "noncomputable def WuQubitOrderScore.psi (t : ℝ) : ℝ :=\n  sSup (Set.range (WuQubitOrderScore.score t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is \\(\\Psi(t_1)<\\Psi(t_2)\\) for every \\(0\\le t_1<t_2\\le 1/2\\)?",
+      "id": "strict-increase",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  StrictMonoOn WuQubitOrderScore.psi (Set.Icc (0 : ℝ) (1 / 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7bd36d4c62844418fed0784e22b8cf1aca7dbd1c",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the closed-interval strict inequality for the optimized qubit score precise. It encodes all trace-one positive semidefinite inputs, both measurement-labelled Lüders laws for each common state, and the base-two normalization of their Jensen–Shannon divergence.",
+      "credit": "Shengjun Wu defined the score, proved the bounds and orthogonal endpoint in Theorem 1, and reported strict increase on a grid in arXiv:2611.24604v1. The TrureTuring contributors proved strict increase for the full closed interval in QubitJensenShannonMonotonicity.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Theorem 1 reduces the optimized order scores for binary sharp pairs to qubit blocks. Strict increase makes a block of maximum total-variation score also maximize the Jensen–Shannon score, so the block formulas give J(A,B) = Ψ(T(A,B)).",
+      "statement": "For \\(0\\le t\\le 1/2\\), let \\(\\theta\\in[0,\\pi/2]\\) satisfy \\(t=\\sin(\\theta)/2\\). Consider the binary sharp measurements on \\(\\mathbb C^2\\) given by \\(A=\\sigma_z\\) and \\(B=\\cos(\\theta)\\sigma_z+\\sin(\\theta)\\sigma_x\\), with spectral projectors \\(P_a=(I+aA)/2\\) and \\(Q_b=(I+bB)/2\\) for \\(a,b\\in\\{-1,1\\}\\).\n\nFor a qubit density matrix \\(\\rho\\), the two Lüders records on the same outcome pairs \\((a,b)\\) are\n\\[\np^\\rho_{AB}(a,b)=\\operatorname{Tr}(\\rho P_aQ_bP_a),\\qquad\np^\\rho_{BA}(a,b)=\\operatorname{Tr}(\\rho Q_bP_aQ_b).\n\\]\nWith Shannon entropy \\(H\\) in bits, write \\(D_{\\mathrm{JS}}(p,q)=H((p+q)/2)-(H(p)+H(q))/2\\) and define\n\\[\n\\Psi(t)=\\max_{\\rho\\succeq 0,\\ \\operatorname{Tr}\\rho=1}D_{\\mathrm{JS}}(p^\\rho_{AB},p^\\rho_{BA}).\n\\]\nIs \\(\\Psi(t_1)<\\Psi(t_2)\\) for every \\(0\\le t_1<t_2\\le 1/2\\)?",
+      "title": "Is Wu’s qubit Jensen–Shannon order score strictly increasing?"
+    },
+    "zh": {
+      "contribution": "形式化目标给出量子比特最优评分在整个闭区间上的严格不等式。定义保留全部迹一半正定态、对每个共同输入按测量标号的两种 Lüders 联合分布，以及以比特计的 Jensen–Shannon 散度。",
+      "credit": "吴胜军在 arXiv:2611.24604v1 定义评分，于定理 1 证明界和正交端点值，并报告网格上的严格递增。TrureTuring 贡献者在固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 QubitJensenShannonMonotonicity.result 证明整个闭区间上的严格递增。",
+      "motivation": "定理 1 将二值投影测量的最优顺序评分归约到量子比特块。严格递增使总变差评分最大的块也达到 Jensen–Shannon 评分的最大值，由分块公式得 J(A,B) = Ψ(T(A,B))。",
+      "statement": "对 \\(0\\le t\\le 1/2\\)，取 \\(\\theta\\in[0,\\pi/2]\\) 使 \\(t=\\sin(\\theta)/2\\)。在 \\(\\mathbb C^2\\) 上考虑由 \\(A=\\sigma_z\\) 和 \\(B=\\cos(\\theta)\\sigma_z+\\sin(\\theta)\\sigma_x\\) 给出的二值投影测量。其谱投影分别为 \\(P_a=(I+aA)/2\\) 和 \\(Q_b=(I+bB)/2\\)，其中 \\(a,b\\in\\{-1,1\\}\\)。\n\n对量子比特密度矩阵 \\(\\rho\\)，两种顺序的 Lüders 记录都按测量结果对 \\((a,b)\\) 编号，\n\\[\np^\\rho_{AB}(a,b)=\\operatorname{Tr}(\\rho P_aQ_bP_a),\\qquad\np^\\rho_{BA}(a,b)=\\operatorname{Tr}(\\rho Q_bP_aQ_b).\n\\]\n以比特为单位记香农熵为 \\(H\\)，设 \\(D_{\\mathrm{JS}}(p,q)=H((p+q)/2)-(H(p)+H(q))/2\\)，并定义\n\\[\n\\Psi(t)=\\max_{\\rho\\succeq 0,\\ \\operatorname{Tr}\\rho=1}D_{\\mathrm{JS}}(p^\\rho_{AB},p^\\rho_{BA}).\n\\]\n是否对所有 \\(0\\le t_1<t_2\\le 1/2\\) 都有 \\(\\Psi(t_1)<\\Psi(t_2)\\)？",
+      "title": "吴的量子比特 Jensen–Shannon 测量顺序评分是否严格递增？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-134548-1736-WuQubitOrderScoreMonotonicity",
+  "review_scope": {
+    "boundary_cases": "At t = 0 the axes coincide and both records agree, so Ψ(0) = 0. At t = 1/2 the axes are orthogonal and Wu gives Ψ(1/2) = h₂(3/4) − 1/2. Zero probabilities contribute zero through negMulLog.",
+    "correspondence": {
+      "conclusion": "For every such pair the score at t₁ is strictly smaller than the score at t₂. The interval includes the coincident and orthogonal measurement axes.",
+      "correspondence": "Bisector axes reproduce the selected acute angle and common unitary transport preserves both record laws. The target uses real traces of real-valued probabilities, natural-log entropy divided by log 2, and the supremum of the attained score range.",
+      "definitions": "Section II.A, Eq. (1), the two-record paragraph and Definition 1 give shared-input Lüders records and the Jensen–Shannon divergence in bits. Theorem 1 defines Ψ as the qubit optimum at t = sin(θ)/2.",
+      "hypotheses": "Each comparison uses real parameters in [0, 1/2] with t₁ < t₂. Each score at t ranges over all complex trace-one positive semidefinite 2 × 2 matrices for that t, with the same state used in both orders.",
+      "reviewer": "site-review-6rbUICClAlKb1nnoMAvGWxiUs8OH_dFNYsunnQg6BrM",
+      "scope": "The frozen target settles strictly increasing optimized qubit Ψ. The finite-dimensional block consequence follows separately from Wu’s Theorem 1. Measurement coarse-graining and the other questions in the discussion are separate.",
+      "source_statement": "Wu, arXiv:2611.24604v1, §II.C after Theorem 1, printed p. 4, reports strict increase on a 250-point grid and asks for monotonicity. The final discussion paragraph in §VIII, printed p. 15, repeats the question."
+    },
+    "dependencies": "The target uses Mathlib matrix, finite-sum, real-logarithm and order definitions. The mathematical identification uses the spectral formula for qubit projectors, cyclicity and unitary invariance of trace, and compactness of the finite-dimensional density-state space.",
+    "domains": "The parameter is real, both measurement outcome sets have two signs, and states are trace-one Hermitian 2 × 2 complex matrices with nonnegative quadratic form on every complex two-vector.",
+    "nonvacuity": "The matrix I/2 is an admissible state for every t. The comparison from 0 to 1/2 meets the interval and strict-order hypotheses, and all scores are attained because the state space is compact and the score is continuous.",
+    "preparer": "site-publication-7bd36d4c62844418fed0784e22b8cf1aca7dbd1c",
+    "reviewer": "site-review-6rbUICClAlKb1nnoMAvGWxiUs8OH_dFNYsunnQg6BrM",
+    "source_sha256": "b119b6d4057fe0e1052b72269db566a4632eff28a17ec7dd66004bb3be9501b6",
+    "target_digest": "85f5a7cfe7cc9c3872b2389d957b9318c122ec374ff9675ff2f9fbb7145ed22f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shengjun Wu"
+    ],
+    "locator": "arXiv:2611.24604v1, §II.C, paragraph after Theorem 1, printed p. 4, and §VIII, final discussion paragraph, printed p. 15.",
+    "path": "README.md",
+    "prior_credit": "Wu gives the orthogonal endpoint and pointwise bounds in Theorem 1 and reports numerical strict increase in Figure 1(a). The TrureTuring contributors prove strict increase on the full closed interval in QubitJensenShannonMonotonicity.result.",
+    "revision": "7bd36d4c62844418fed0784e22b8cf1aca7dbd1c",
+    "sha256": "b119b6d4057fe0e1052b72269db566a4632eff28a17ec7dd66004bb3be9501b6"
+  },
+  "source_digest": "b119b6d4057fe0e1052b72269db566a4632eff28a17ec7dd66004bb3be9501b6",
+  "sources": {
+    "README.md": {
+      "sha256": "b119b6d4057fe0e1052b72269db566a4632eff28a17ec7dd66004bb3be9501b6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A trace-one Hermitian qubit matrix with nonnegative quadratic form. -/\ndef WuQubitOrderScore.DensityState :=\n  {rho : Matrix (Fin 2) (Fin 2) ℂ //\n    rho.IsHermitian ∧\n      (∀ v : Fin 2 → ℂ,\n        0 ≤ (Finset.univ.sum (fun i : Fin 2 =>\n          Finset.univ.sum (fun j : Fin 2 => star (v i) * rho i j * v j))).re) ∧\n      Matrix.trace rho = 1}\n\n/-- The signed projector for the Bloch axis (k, 0, m). The Boolean labels\nrepresent the two signs of the outcome of this measurement. -/\nnoncomputable def WuQubitOrderScore.projector (m k : ℝ) (outcome : Bool) : Matrix (Fin 2) (Fin 2) ℂ :=\n  let sign : ℝ := if outcome then 1 else -1\n  let x := sign * k\n  let z := sign * m\n  !![(1 + (z : ℂ)) / 2, (x : ℂ) / 2; (x : ℂ) / 2, (1 - (z : ℂ)) / 2]\n\n/-- The Lüders record for the indicated order, indexed by its two outcome labels. -/\nnoncomputable def WuQubitOrderScore.record (A B : Bool → Matrix (Fin 2) (Fin 2) ℂ)\n    (rho : WuQubitOrderScore.DensityState) (outcome : Bool × Bool) : ℝ :=\n  (Matrix.trace\n    (rho.val * (A outcome.1 * B outcome.2 * A outcome.1))).re\n\n/-- The Shannon entropy in nats of a four-outcome record. -/\nnoncomputable def WuQubitOrderScore.entropy (p : Bool × Bool → ℝ) : ℝ :=\n  Finset.univ.sum (fun outcome => Real.negMulLog (p outcome))\n\n/-- The Jensen–Shannon divergence in bits of both records of the same state.\nSwapping the inputs to the reverse record aligns the labels by measurement. -/\nnoncomputable def WuQubitOrderScore.score (t : ℝ) (rho : WuQubitOrderScore.DensityState) : ℝ :=\n  let s := (1 - Real.sqrt (1 - 4 * t ^ 2)) / 2\n  let m := Real.sqrt (1 - s)\n  let k := Real.sqrt s\n  let A := WuQubitOrderScore.projector m k\n  let B := WuQubitOrderScore.projector m (-k)\n  let p := WuQubitOrderScore.record A B rho\n  let q := fun outcome : Bool × Bool => WuQubitOrderScore.record B A rho outcome.swap\n  (WuQubitOrderScore.entropy (fun outcome => (p outcome + q outcome) / 2) -\n    (WuQubitOrderScore.entropy p + WuQubitOrderScore.entropy q) / 2) / Real.log 2\n\n/-- The optimized score. The supremum is attained on the interval of interest. -/\nnoncomputable def WuQubitOrderScore.psi (t : ℝ) : ℝ :=\n  sSup (Set.range (WuQubitOrderScore.score t))\n\n/-- Wu's monotonicity question in §II.C on the full closed interval. -/\ndef wishpool_target_prop : Prop :=\n  StrictMonoOn WuQubitOrderScore.psi (Set.Icc (0 : ℝ) (1 / 2))\n",
+    "state": "preparing",
+    "target_digest": "85f5a7cfe7cc9c3872b2389d957b9318c122ec374ff9675ff2f9fbb7145ed22f"
+  },
+  "target_id": "proposition"
+}
