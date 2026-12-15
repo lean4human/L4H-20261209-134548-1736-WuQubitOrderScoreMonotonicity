@@ -76,7 +76,7 @@ private theorem score_range_eq (t : ℝ) :
       ⟨QubitJensenShannon.nativeMatrix native, hHermitian, hNonneg, native.trace_eq_one⟩
     exact ⟨rho, (score_eq t native rho rfl).symm⟩
 
-theorem solution : wishpool_target_prop := by
+theorem wishpool_solution : wishpool_target_prop := by
   have hScore : WuQubitOrderScore.psi = QubitJensenShannon.psi := by
     funext t
     exact congrArg (sSup : Set ℝ → ℝ) (score_range_eq t)
